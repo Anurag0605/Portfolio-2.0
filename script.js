@@ -216,15 +216,29 @@ class ThreeBG {
   }
 
   _bindMouse() {
-    window.addEventListener('mousemove', (e) => {
-      this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-      this.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    const updatePointer = (clientX, clientY) => {
+      this.mouse.x = (clientX / window.innerWidth) * 2 - 1;
+      this.mouse.y = -(clientY / window.innerHeight) * 2 + 1;
 
       if (this.camera) {
         this.mouse.worldX = this.mouse.x * (this.camera.aspect * Math.tan((75 * Math.PI / 360)) * 3);
         this.mouse.worldY = this.mouse.y * (Math.tan((75 * Math.PI / 360)) * 3);
       }
-    });
+    };
+
+    window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
   }
 
   _createParticleTexture() {
@@ -261,8 +275,10 @@ class ThreeBG {
     this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.camera.position.z = 3;
 
-    this.N_Circle = 720;
-    this.N_Square = 480;
+    const isMobile = window.innerWidth <= 768;
+
+    this.N_Circle = isMobile ? 220 : 700;
+    this.N_Square = isMobile ? 120 : 450;
     this.N = this.N_Circle + this.N_Square;
 
     this.pos = new Float32Array(this.N * 3);
@@ -272,9 +288,9 @@ class ThreeBG {
 
     for (let i = 0; i < this.N; i++) {
       const i3 = i * 3;
-      const x = (Math.random() - 0.5) * 12;
-      const y = (Math.random() - 0.5) * 12;
-      const z = -Math.random() * 4.0 - 0.5;
+      const x = (Math.random() - 0.5) * (isMobile ? 8 : 12);
+      const y = (Math.random() - 0.5) * (isMobile ? 8 : 12);
+      const z = -Math.random() * 3.5 - 0.5;
 
       this.pos[i3] = this.origPos[i3] = x;
       this.pos[i3 + 1] = this.origPos[i3 + 1] = y;
@@ -304,20 +320,20 @@ class ThreeBG {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
     this.matCircle = new THREE.PointsMaterial({
-      size: 0.045,
+      size: isMobile ? 0.028 : 0.045,
       vertexColors: true,
       transparent: true,
-      opacity: isLight ? 0.75 : 0.70,
+      opacity: isMobile ? (isLight ? 0.45 : 0.40) : (isLight ? 0.65 : 0.55),
       map: this._createParticleTexture(),
       depthWrite: false,
       blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending
     });
 
     this.matSquare = new THREE.PointsMaterial({
-      size: 0.034,
+      size: isMobile ? 0.020 : 0.034,
       vertexColors: true,
       transparent: true,
-      opacity: isLight ? 0.75 : 0.70,
+      opacity: isMobile ? (isLight ? 0.45 : 0.40) : (isLight ? 0.65 : 0.55),
       map: this._createSquareTexture(),
       depthWrite: false,
       blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending
@@ -347,9 +363,10 @@ class ThreeBG {
       const i3 = i * 3;
       const choice = Math.random() > 0.45;
       if (isLight) {
-        this.targetCol[i3] = choice ? 0.08 : 0.42;
-        this.targetCol[i3 + 1] = choice ? 0.32 : 0.12;
-        this.targetCol[i3 + 2] = choice ? 0.88 : 0.88;
+        // High-contrast vibrant indigo / royal blue for Light Theme
+        this.targetCol[i3] = choice ? 0.14 : 0.48;
+        this.targetCol[i3 + 1] = choice ? 0.38 : 0.22;
+        this.targetCol[i3 + 2] = choice ? 0.92 : 0.95;
       } else {
         this.targetCol[i3] = choice ? 0 : 0.55;
         this.targetCol[i3 + 1] = choice ? 0.96 : 0.36;
@@ -363,7 +380,7 @@ class ThreeBG {
       this.matSquare.blending = blendingMode;
       this.matCircle.needsUpdate = true;
       this.matSquare.needsUpdate = true;
-      this.targetOpacity = isLight ? 0.75 : 0.70;
+      this.targetOpacity = isLight ? 0.85 : 0.75;
     }
   }
 
@@ -406,11 +423,13 @@ class ThreeBG {
 
     // Global Scene & Camera Parallax Drift when hovering anywhere
     if (this.mouse.x !== -999 && this.ptsGroup && this.camera) {
-      this.ptsGroup.rotation.y += (this.mouse.x * 0.22 - this.ptsGroup.rotation.y) * 0.05;
-      this.ptsGroup.rotation.x += (-this.mouse.y * 0.22 - this.ptsGroup.rotation.x) * 0.05;
-      this.camera.position.x += (this.mouse.x * 0.35 - this.camera.position.x) * 0.05;
-      this.camera.position.y += (this.mouse.y * 0.35 - this.camera.position.y) * 0.05;
+      this.ptsGroup.rotation.y += (this.mouse.x * 0.18 - this.ptsGroup.rotation.y) * 0.05;
+      this.ptsGroup.rotation.x += (-this.mouse.y * 0.18 - this.ptsGroup.rotation.x) * 0.05;
+      this.camera.position.x += (this.mouse.x * 0.25 - this.camera.position.x) * 0.05;
+      this.camera.position.y += (this.mouse.y * 0.25 - this.camera.position.y) * 0.05;
     }
+
+    const time = Date.now() * 0.0006;
 
     if (!RM && this.pos && this.origPos && this.vel) {
       const mX = this.mouse.worldX || 0;
@@ -421,59 +440,50 @@ class ThreeBG {
         let px = this.pos[i3];
         let py = this.pos[i3 + 1];
         let pz = this.pos[i3 + 2];
-        const ox = this.origPos[i3];
-        const oy = this.origPos[i3 + 1];
-        const oz = this.origPos[i3 + 2];
+        const ox = this.origPos[i3] + Math.sin(time + i * 0.1) * 0.15;
+        const oy = this.origPos[i3 + 1] + Math.cos(time + i * 0.15) * 0.15;
+        const oz = this.origPos[i3 + 2] + Math.sin(time * 0.5 + i * 0.05) * 0.08;
 
-        // Distance vector to mouse cursor in 3D world space
-        const dx = mX - px;
-        const dy = mY - py;
-        const distSq = dx * dx + dy * dy;
-        const dist = Math.sqrt(distSq);
+        if (this.mouse.x !== -999) {
+          const dx = mX - px;
+          const dy = mY - py;
+          const distSq = dx * dx + dy * dy;
+          const dist = Math.sqrt(distSq);
+          const gravityRadius = 3.5;
 
-        const gravityRadius = 3.8;
-
-        if (dist < gravityRadius && dist > 0.001) {
-          const nx = dx / dist;
-          const ny = dy / dist;
-          const pull = (1 - dist / gravityRadius);
-
-          if (dist > 0.35) {
-            const attractForce = pull * 0.048;
-            const swirlForce = pull * 0.032;
+          if (dist < gravityRadius && dist > 0.001) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const pull = (1 - dist / gravityRadius);
+            const attractForce = pull * 0.035;
+            const swirlForce = pull * 0.022;
 
             this.vel[i3] += nx * attractForce - ny * swirlForce;
             this.vel[i3 + 1] += ny * attractForce + nx * swirlForce;
-          } else {
-            const pushForce = (0.35 - dist) * 0.12;
-            this.vel[i3] -= nx * pushForce;
-            this.vel[i3 + 1] -= ny * pushForce;
           }
         }
 
-        // Spring gravity returning particle home
-        this.vel[i3] += (ox - px) * 0.016;
-        this.vel[i3 + 1] += (oy - py) * 0.016;
-        this.vel[i3 + 2] += (oz - pz) * 0.016;
+        // Spring force returning particle towards home position
+        this.vel[i3] += (ox - px) * 0.025;
+        this.vel[i3 + 1] += (oy - py) * 0.025;
+        this.vel[i3 + 2] += (oz - pz) * 0.025;
 
-        // Friction / Space damping
-        this.vel[i3] *= 0.89;
-        this.vel[i3 + 1] *= 0.89;
-        this.vel[i3 + 2] *= 0.89;
+        // Velocity damping
+        this.vel[i3] *= 0.88;
+        this.vel[i3 + 1] *= 0.88;
+        this.vel[i3 + 2] *= 0.88;
 
-        // Update positions
         this.pos[i3] += this.vel[i3];
         this.pos[i3 + 1] += this.vel[i3 + 1];
         this.pos[i3 + 2] += this.vel[i3 + 2];
-
-        if (this.pos[i3 + 2] > -0.2) {
-          this.pos[i3 + 2] = -0.2;
-        }
       }
 
       this.geoCircle.attributes.position.needsUpdate = true;
       this.geoSquare.attributes.position.needsUpdate = true;
-      this.ptsGroup.rotation.z += 0.0003;
+    }
+
+    if (this.ptsGroup) {
+      this.ptsGroup.rotation.z += 0.00015;
     }
 
     if (this.renderer && this.scene && this.camera) {
@@ -851,7 +861,6 @@ function animateVisibleRings() {
 function initSkillTabs() {
   const tabs = document.querySelectorAll('.skill-tab');
   const cards = document.querySelectorAll('.sk-card');
-  const viewMoreBtn = document.getElementById('skillsViewMoreBtn');
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -865,28 +874,17 @@ function initSkillTabs() {
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
 
-      if (cat !== 'all') {
-        cards.forEach(card => {
-          if (card.dataset.category === cat) {
-            card.classList.remove('sk-hidden');
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-        if (viewMoreBtn) viewMoreBtn.parentElement.style.display = 'none';
-      } else {
-        if (viewMoreBtn) viewMoreBtn.parentElement.style.display = 'flex';
-        const isExpanded = viewMoreBtn ? viewMoreBtn.classList.contains('is-expanded') : false;
-        cards.forEach((card, idx) => {
-          if (!isExpanded && idx >= 6) {
-            card.classList.add('sk-hidden');
-            card.style.display = 'none';
-          } else {
-            card.classList.remove('sk-hidden');
-            card.style.display = 'flex';
-          }
-        });
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.category === cat) {
+          card.style.display = '';
+          card.classList.add('revealed');
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
       }
     });
   });
@@ -932,7 +930,6 @@ function initCounters() {
 function initFilter() {
   const btns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-card');
-  const viewMoreBtn = document.getElementById('projectsViewMoreBtn');
 
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -945,31 +942,14 @@ function initFilter() {
 
       const filter = btn.dataset.filter;
 
-      if (filter !== 'all') {
-        cards.forEach(card => {
-          if (card.dataset.category === filter) {
-            card.classList.remove('pc-hidden');
-            card.style.display = '';
-            card.classList.add('revealed');
-          } else {
-            card.style.display = 'none';
-          }
-        });
-        if (viewMoreBtn) viewMoreBtn.parentElement.style.display = 'none';
-      } else {
-        if (viewMoreBtn) viewMoreBtn.parentElement.style.display = 'flex';
-        const isExpanded = viewMoreBtn ? viewMoreBtn.classList.contains('is-expanded') : false;
-        cards.forEach((card, idx) => {
-          if (!isExpanded && idx >= 4) {
-            card.classList.add('pc-hidden');
-            card.style.display = 'none';
-          } else {
-            card.classList.remove('pc-hidden');
-            card.style.display = '';
-            card.classList.add('revealed');
-          }
-        });
-      }
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+          card.classList.add('revealed');
+        } else {
+          card.style.display = 'none';
+        }
+      });
 
       if (typeof ScrollTrigger !== 'undefined') {
         ScrollTrigger.refresh();
@@ -1025,51 +1005,83 @@ function initForm() {
 }
 
 /* ============================================================
-   12. INITIALIZE ALL MODULES
+   12. GLOBAL INSTANT ONCLICK EXPANDABLE SECTION SYSTEM
    ============================================================ */
-function initViewMoreButtons() {
-  const setupToggle = (btnId, itemsSelector, hiddenClass, moreText, lessText, defaultCount) => {
-    const btn = document.getElementById(btnId);
-    if (!btn) return;
-    const span = btn.querySelector('span');
+window.toggleExpandableSection = function(type, btnEl) {
+  const btn = btnEl || document.getElementById(
+    type === 'skills' ? 'skillsViewMoreBtn' :
+    type === 'projects' ? 'projectsViewMoreBtn' : 'expViewMoreBtn'
+  );
+  if (!btn) return;
+  const span = btn.querySelector('span');
+  const isExpanded = btn.classList.contains('is-expanded');
 
-    btn.addEventListener('click', () => {
-      const isExpanded = btn.classList.contains('is-expanded');
-      const allItems = document.querySelectorAll(itemsSelector);
+  let selector = '';
+  let defaultVisible = 0;
+  let moreText = '';
 
-      if (isExpanded) {
-        // Collapse
-        allItems.forEach((el, idx) => {
-          if (idx >= defaultCount) {
-            el.classList.add(hiddenClass);
-            el.style.display = 'none';
-          }
-        });
-        btn.classList.remove('is-expanded');
-        btn.setAttribute('aria-expanded', 'false');
-        if (span) span.textContent = moreText;
-      } else {
-        // Expand
-        allItems.forEach(el => {
-          el.classList.remove(hiddenClass);
-          el.style.display = '';
-          el.classList.add('revealed');
-        });
-        btn.classList.add('is-expanded');
-        btn.setAttribute('aria-expanded', 'true');
-        if (span) span.textContent = lessText;
-      }
+  if (type === 'skills') {
+    selector = '#skills .sk-card';
+    defaultVisible = 6;
+    moreText = 'View All 14 Skills';
+  } else if (type === 'projects') {
+    selector = '#projects .project-card';
+    defaultVisible = 4;
+    moreText = 'View All 10 Projects';
+  } else if (type === 'exp') {
+    selector = '#experience .timeline-item';
+    defaultVisible = 2;
+    moreText = 'View Full Career Timeline';
+  }
 
-      if (typeof ScrollTrigger !== 'undefined') {
-        ScrollTrigger.refresh();
+  const items = Array.from(document.querySelectorAll(selector));
+
+  if (isExpanded) {
+    // Collapse back
+    items.forEach((item, idx) => {
+      if (idx >= defaultVisible) {
+        item.classList.add('expandable-hidden');
       }
     });
-  };
+    btn.classList.remove('is-expanded');
+    btn.setAttribute('aria-expanded', 'false');
+    if (span) span.textContent = moreText;
+  } else {
+    // Expand all
+    items.forEach(item => {
+      item.classList.remove('expandable-hidden');
+      item.classList.add('revealed');
+    });
+    btn.classList.add('is-expanded');
+    btn.setAttribute('aria-expanded', 'true');
+    if (span) span.textContent = 'Show Less';
+  }
 
-  setupToggle('skillsViewMoreBtn', '.sk-card', 'sk-hidden', 'View All 14 Skills', 'Show Less', 6);
-  setupToggle('projectsViewMoreBtn', '.project-card', 'pc-hidden', 'View All 10 Projects', 'Show Less', 4);
-  setupToggle('expViewMoreBtn', '.timeline-item', 'tc-hidden', 'View Full Career Timeline', 'Show Less', 2);
+  if (typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.refresh();
+  }
+};
+
+function initViewMoreButtons() {
+  const configs = [
+    { selector: '#skills .sk-card', defaultVisible: 6 },
+    { selector: '#projects .project-card', defaultVisible: 4 },
+    { selector: '#experience .timeline-item', defaultVisible: 2 }
+  ];
+
+  configs.forEach(cfg => {
+    const items = document.querySelectorAll(cfg.selector);
+    items.forEach((item, idx) => {
+      if (idx >= cfg.defaultVisible) {
+        item.classList.add('expandable-hidden');
+      }
+    });
+  });
 }
+
+/* ============================================================
+   13. GITHUB STATS & FALLBACKS
+   ============================================================ */
 
 function initGitHubFallback() {
   document.querySelectorAll('.gh-stats-img').forEach(img => {
