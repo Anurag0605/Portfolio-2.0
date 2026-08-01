@@ -1,13 +1,10 @@
-/**
- * Anurag Yadav Portfolio — script.js v3
- * Bulletproof Scroll Reveals · Apple Floating Pill Navbar · Ultra-Clean Interactions
- */
+
 'use strict';
 
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = false;
 
-/* ── SVG Gradient Defs ── */
+
 function injectSVGDefs() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('width', '0');
@@ -27,9 +24,7 @@ function injectSVGDefs() {
   document.body.prepend(svg);
 }
 
-/* ============================================================
-   1. LOADER
-   ============================================================ */
+
 class Loader {
   constructor() {
     this.el = document.getElementById('loader');
@@ -97,9 +92,7 @@ class Loader {
   }
 }
 
-/* ============================================================
-   2. FANCY AWWWARDS CUSTOM CURSOR (Lerp Physics + Context Morphing)
-   ============================================================ */
+
 class AwwwardsCursor {
   constructor() {
     this.canvas = document.getElementById('cursorCanvas');
@@ -140,7 +133,7 @@ class AwwwardsCursor {
   }
 
   _burst(x, y) {
-    const count = 12; // Minimal 12 sparks
+    const count = 12; 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2;
@@ -153,7 +146,7 @@ class AwwwardsCursor {
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         life: 1,
-        decay: Math.random() * 0.04 + 0.03, // Fades in ~200ms
+        decay: Math.random() * 0.04 + 0.03, 
         size: Math.random() * 2.5 + 1.5,
         color
       });
@@ -193,15 +186,14 @@ class AwwwardsCursor {
   }
 }
 
-/* ============================================================
-   3. THREE.JS BACKGROUND
-   ============================================================ */
+
 class ThreeBG {
   constructor() {
     this.canvas = document.getElementById('bgCanvas');
     if (!this.canvas || typeof THREE === 'undefined') return;
 
-    this.mouse = { x: -999, y: -999, worldX: -999, worldY: -999 };
+    this.mouse = { x: -999, y: -999, worldX: -999, worldY: -999, strength: 1.0 };
+    this.touchActive = false;
     this._init();
     this._bindMouse();
     this._loop();
@@ -226,19 +218,29 @@ class ThreeBG {
       }
     };
 
-    window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => {
+      this.touchActive = false;
+      this.mouse.strength = 1.0;
+      updatePointer(e.clientX, e.clientY);
+    });
 
-    window.addEventListener('touchmove', (e) => {
+    const handleTouch = (e) => {
       if (e.touches && e.touches[0]) {
+        this.touchActive = true;
+        this.mouse.strength = 0.5; 
         updatePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
-    }, { passive: true });
+    };
 
-    window.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches[0]) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
+    window.addEventListener('touchmove', handleTouch, { passive: true });
+    window.addEventListener('touchstart', handleTouch, { passive: true });
+
+    const handleTouchEnd = () => {
+      this.touchActive = false;
+    };
+
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
   }
 
   _createParticleTexture() {
@@ -363,7 +365,7 @@ class ThreeBG {
       const i3 = i * 3;
       const choice = Math.random() > 0.45;
       if (isLight) {
-        // High-contrast vibrant indigo / royal blue for Light Theme
+        
         this.targetCol[i3] = choice ? 0.14 : 0.48;
         this.targetCol[i3 + 1] = choice ? 0.38 : 0.22;
         this.targetCol[i3 + 2] = choice ? 0.92 : 0.95;
@@ -387,7 +389,7 @@ class ThreeBG {
   _loop() {
     requestAnimationFrame(() => this._loop());
 
-    // Smooth Theme Color & Opacity Transition Morph
+    
     if (this.targetCol && this.geoCircle && this.geoSquare) {
       const colCircle = this.geoCircle.attributes.color.array;
       const colSquare = this.geoSquare.attributes.color.array;
@@ -421,7 +423,7 @@ class ThreeBG {
       }
     }
 
-    // Global Scene & Camera Parallax Drift when hovering anywhere
+    
     if (this.mouse.x !== -999 && this.ptsGroup && this.camera) {
       this.ptsGroup.rotation.y += (this.mouse.x * 0.18 - this.ptsGroup.rotation.y) * 0.05;
       this.ptsGroup.rotation.x += (-this.mouse.y * 0.18 - this.ptsGroup.rotation.x) * 0.05;
@@ -429,11 +431,22 @@ class ThreeBG {
       this.camera.position.y += (this.mouse.y * 0.25 - this.camera.position.y) * 0.05;
     }
 
+    
+    if (!this.touchActive && this.mouse.x !== -999 && window.innerWidth <= 768) {
+      this.mouse.strength += (0 - this.mouse.strength) * 0.1;
+      if (this.mouse.strength < 0.05) {
+        this.mouse.x = -999;
+        this.mouse.y = -999;
+        this.mouse.strength = 1.0;
+      }
+    }
+
     const time = Date.now() * 0.0006;
 
     if (!RM && this.pos && this.origPos && this.vel) {
       const mX = this.mouse.worldX || 0;
       const mY = this.mouse.worldY || 0;
+      const forceMult = this.mouse.strength !== undefined ? this.mouse.strength : 1.0;
 
       for (let i = 0; i < this.N; i++) {
         const i3 = i * 3;
@@ -449,26 +462,26 @@ class ThreeBG {
           const dy = mY - py;
           const distSq = dx * dx + dy * dy;
           const dist = Math.sqrt(distSq);
-          const gravityRadius = 3.5;
+          const gravityRadius = 3.2;
 
           if (dist < gravityRadius && dist > 0.001) {
             const nx = dx / dist;
             const ny = dy / dist;
-            const pull = (1 - dist / gravityRadius);
-            const attractForce = pull * 0.035;
-            const swirlForce = pull * 0.022;
+            const pull = (1 - dist / gravityRadius) * forceMult;
+            const attractForce = pull * 0.014; 
+            const swirlForce = pull * 0.008;   
 
             this.vel[i3] += nx * attractForce - ny * swirlForce;
             this.vel[i3 + 1] += ny * attractForce + nx * swirlForce;
           }
         }
 
-        // Spring force returning particle towards home position
+        
         this.vel[i3] += (ox - px) * 0.025;
         this.vel[i3 + 1] += (oy - py) * 0.025;
         this.vel[i3 + 2] += (oz - pz) * 0.025;
 
-        // Velocity damping
+        
         this.vel[i3] *= 0.88;
         this.vel[i3 + 1] *= 0.88;
         this.vel[i3 + 2] *= 0.88;
@@ -492,9 +505,7 @@ class ThreeBG {
   }
 }
 
-/* ============================================================
-   4. LENIS SMOOTH SCROLL (Robust Setup)
-   ============================================================ */
+
 let lenis = null;
 function initLenis() {
   if (typeof Lenis === 'undefined') return null;
@@ -535,9 +546,7 @@ function initLenis() {
   return lenis;
 }
 
-/* ============================================================
-   4B. FLOATING BACK TO TOP BUTTON (Auto-enable on next section)
-   ============================================================ */
+
 function initBackToTop() {
   const btn = document.getElementById('backToTop');
   if (!btn) return;
@@ -563,9 +572,7 @@ function initBackToTop() {
   });
 }
 
-/* ============================================================
-   5. FLOATING APPLE PILL NAVBAR
-   ============================================================ */
+
 function initNavbar() {
   const pill = document.querySelector('.nav-pill');
   const navbar = document.getElementById('navbar');
@@ -579,7 +586,7 @@ function initNavbar() {
     const y = window.scrollY;
     navbar?.classList.toggle('scrolled', y > 40);
 
-    // Scroll progress bar
+    
     const bar = document.getElementById('scrollProgress');
     if (bar) {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -589,9 +596,9 @@ function initNavbar() {
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // initial check
+  onScroll(); 
 
-  // Moving active indicator pill
+  
   const moveActivePill = (link) => {
     if (!activePill || !link) return;
     const li = link.parentElement;
@@ -601,7 +608,7 @@ function initNavbar() {
     activePill.style.opacity = '1';
   };
 
-  // Serialized section mapping dictionary (About -> Skills -> Work -> Projects -> Contact)
+  
   const sectionToNavMap = {
     'hero': 'about',
     'about': 'about',
@@ -616,7 +623,7 @@ function initNavbar() {
     'contact': 'contact'
   };
 
-  // Section observer for active link - forward tracking
+  
   const sections = document.querySelectorAll('section[id]');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -638,7 +645,7 @@ function initNavbar() {
 
   sections.forEach(s => io.observe(s));
 
-  // Mobile Drawer
+  
   menuBtn?.addEventListener('click', () => {
     const open = menuBtn.classList.toggle('open');
     mobileNav?.classList.toggle('open', open);
@@ -663,28 +670,41 @@ function initNavbar() {
   });
 }
 
-/* ============================================================
-   6. HERO SECTION
-   ============================================================ */
+
 function initHero() {
   if (RM) return;
 
-  // SplitType text reveal for hero title
+  
   const titleEl = document.getElementById('heroTitle');
   if (titleEl && typeof SplitType !== 'undefined') {
-    const split = new SplitType(titleEl, { types: 'chars' });
-    gsap.set(split.chars, { opacity: 0, y: 40 });
-    gsap.to(split.chars, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      stagger: 0.03,
-      delay: 0.2,
-    });
+    try {
+      const split = new SplitType(titleEl, { types: 'chars' });
+      if (split.chars && split.chars.length) {
+        gsap.set(split.chars, { opacity: 0, y: 30 });
+        gsap.to(split.chars, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          stagger: 0.03,
+          delay: 0.15,
+          onComplete: () => {
+            split.chars.forEach(c => {
+              c.style.opacity = '1';
+              c.style.transform = 'none';
+            });
+          }
+        });
+      }
+    } catch(e) {
+      console.warn('SplitType hero animation fallback:', e);
+      if (titleEl) titleEl.style.opacity = '1';
+    }
+  } else if (titleEl) {
+    titleEl.style.opacity = '1';
   }
 
-  // Hero roles cycler
+  
   const roles = document.querySelectorAll('.hero-role');
   if (roles.length) {
     let cur = 0;
@@ -699,9 +719,7 @@ function initHero() {
   }
 }
 
-/* ============================================================
-   7. GSAP CINEMATIC SCROLL REVEALS & ANTIGRAVITY PHYSICS
-   ============================================================ */
+
 function initScrollReveals() {
   const targetSelectors = [
     '.reveal', '.reveal-up', '.reveal-left', '.reveal-right', '.reveal-scale',
@@ -770,21 +788,19 @@ function initScrollReveals() {
   setTimeout(triggerReveals, 1000);
 }
 
-/* ============================================================
-   7B. ANTIGRAVITY INTERACTIVE PHYSICS (3D Tilt & Mouse Parallax)
-   ============================================================ */
+
 function initAntigravityPhysics() {
   if (RM) return;
 
-  // 1. 3D Tilt on Cards
+  
   const tiltableCards = document.querySelectorAll('.project-card, .skill-ring-card, .service-card, .achievement-card, .stat-card, .tech-item');
   tiltableCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
-      const rx = (e.clientY - cy) / (r.height / 2) * -8; // max 8 deg
-      const ry = (e.clientX - cx) / (r.width / 2) * 8;   // max 8 deg
+      const rx = (e.clientY - cy) / (r.height / 2) * -8; 
+      const ry = (e.clientX - cx) / (r.width / 2) * 8;   
 
       card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
     });
@@ -799,7 +815,7 @@ function initAntigravityPhysics() {
     });
   });
 
-  // 2. Magnetic Pull on Buttons
+  
   const magneticEls = document.querySelectorAll('.btn-primary, .btn-outline, .nav-resume-btn, .social-icon, .footer-social, .back-to-top');
   magneticEls.forEach(btn => {
     btn.addEventListener('mousemove', (e) => {
@@ -822,7 +838,7 @@ function initAntigravityPhysics() {
     });
   });
 
-  // 3. Hero Section Depth Parallax
+  
   const heroSection = document.querySelector('.hero');
   if (heroSection) {
     heroSection.addEventListener('mousemove', (e) => {
@@ -844,9 +860,7 @@ function initAntigravityPhysics() {
   }
 }
 
-/* ============================================================
-   8. SKILL RINGS & TABS
-   ============================================================ */
+
 function animateVisibleRings() {
   if (RM) return;
   document.querySelectorAll('.skill-panel.active .srk-progress').forEach(ring => {
@@ -890,14 +904,10 @@ function initSkillTabs() {
   });
 }
 
-/* ============================================================
-   8B. ULTRA-SLOW JAVASCRIPT MARQUEE TICKER
-   ============================================================ */
 
 
-/* ============================================================
-   9. ANIMATED COUNTERS
-   ============================================================ */
+
+
 function initCounters() {
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -924,9 +934,7 @@ function initCounters() {
   document.querySelectorAll('[data-target]').forEach(el => io.observe(el));
 }
 
-/* ============================================================
-   10. PROJECT FILTER
-   ============================================================ */
+
 function initFilter() {
   const btns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-card');
@@ -958,9 +966,7 @@ function initFilter() {
   });
 }
 
-/* ============================================================
-   11. CONTACT FORM
-   ============================================================ */
+
 function initForm() {
   const form = document.getElementById('contactForm');
   const btn = document.getElementById('formSubmit');
@@ -1004,9 +1010,7 @@ function initForm() {
   });
 }
 
-/* ============================================================
-   12. GLOBAL INSTANT ONCLICK EXPANDABLE SECTION SYSTEM
-   ============================================================ */
+
 window.toggleExpandableSection = function(type, btnEl) {
   const btn = btnEl || document.getElementById(
     type === 'skills' ? 'skillsViewMoreBtn' :
@@ -1037,7 +1041,7 @@ window.toggleExpandableSection = function(type, btnEl) {
   const items = Array.from(document.querySelectorAll(selector));
 
   if (isExpanded) {
-    // Collapse back
+    
     items.forEach((item, idx) => {
       if (idx >= defaultVisible) {
         item.classList.add('expandable-hidden');
@@ -1047,7 +1051,7 @@ window.toggleExpandableSection = function(type, btnEl) {
     btn.setAttribute('aria-expanded', 'false');
     if (span) span.textContent = moreText;
   } else {
-    // Expand all
+    
     items.forEach(item => {
       item.classList.remove('expandable-hidden');
       item.classList.add('revealed');
@@ -1079,9 +1083,7 @@ function initViewMoreButtons() {
   });
 }
 
-/* ============================================================
-   13. GITHUB STATS & FALLBACKS
-   ============================================================ */
+
 
 function initGitHubFallback() {
   document.querySelectorAll('.gh-stats-img').forEach(img => {
@@ -1121,7 +1123,7 @@ function initGitHubFallback() {
     };
 
     img.addEventListener('error', handleFallback);
-    // If image fails to load after 2.5s due to network timeout/CORS
+    
     setTimeout(() => {
       if (!img.complete || img.naturalWidth === 0) {
         handleFallback();
@@ -1185,7 +1187,7 @@ function initThemeEngine() {
     }
   };
 
-  // Set initial theme without animation flash
+  
   setTheme(getSavedTheme(), false);
 
   btns.forEach(btn => {
@@ -1199,7 +1201,7 @@ function initThemeEngine() {
   });
 }
 
-// Immediate eager theme initialization
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initThemeEngine);
 } else {
@@ -1233,9 +1235,7 @@ function initAll() {
   console.log('%cAnurag Yadav Portfolio — Optimized & Bug Free ✓', 'background:#050816;color:#00F5FF;padding:8px 16px;border-radius:4px;font-weight:700;font-size:14px;');
 }
 
-/* ============================================================
-   ENTRY POINT
-   ============================================================ */
+
 document.addEventListener('DOMContentLoaded', () => {
   new AwwwardsCursor();
   initAll();
