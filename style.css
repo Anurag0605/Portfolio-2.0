@@ -1,4 +1,6 @@
 
+
+
 :root {
   --bg: #050816;
   --bg-card: rgba(13, 20, 38, 0.7);
@@ -32,9 +34,7 @@
   --z-loader: 9999;
 }
 
-/* ============================================================
-   2. RESET & BASE
-   ============================================================ */
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -43,7 +43,7 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  scroll-behavior: auto; 
   -webkit-text-size-adjust: 100%;
 }
 
@@ -94,7 +94,7 @@ input, textarea {
   color: var(--accent);
 }
 
-/* Scrollbar */
+
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -106,7 +106,7 @@ input, textarea {
   border-radius: var(--r-full);
 }
 
-/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -114,9 +114,7 @@ input, textarea {
   }
 }
 
-/* ============================================================
-   3. DEFAULT SYSTEM CURSOR + AMBIENT LIGHTING SPOTLIGHT
-   ============================================================ */
+
 body, html {
   cursor: auto;
 }
@@ -153,9 +151,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   -webkit-filter: blur(12px);
 }
 
-/* ============================================================
-   4. STATIC / SMOOTH BACKGROUND (No Endless Orbital Wobbly Moves)
-   ============================================================ */
+
 #bgCanvas {
   position: fixed;
   inset: 0;
@@ -214,9 +210,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   background-size: 256px 256px;
 }
 
-/* ============================================================
-   5. CINEMATIC AWWWARDS LOADER (World-Class Redesign)
-   ============================================================ */
+
 .loader {
   position: fixed;
   inset: 0;
@@ -355,9 +349,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   min-height: 18px;
 }
 
-/* ============================================================
-   6. FLOATING APPLE PILL NAVBAR
-   ============================================================ */
+
 .navbar {
   position: fixed;
   top: 0;
@@ -597,10 +589,8 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
 }
 
-/* ============================================================
-   7. ROCK-SOLID SCROLL REVEALS (CSS + JS IntersectionObserver/GSAP)
-   ============================================================ *//* Universal Reveal Classes (Hardware-Accelerated 60fps GPU Animations) */
-/* Universal Reveal Classes (Cubic-Bezier Smooth Scroll Entrance from Below) */
+
+
 .reveal,
 .reveal-up,
 .reveal-left,
@@ -632,7 +622,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   transform: translate3d(0, 32px, 0) scale(0.93);
 }
 
-/* Active / Revealed State (Original Position) */
+
 .revealed,
 .reveal.revealed,
 .reveal-up.revealed,
@@ -643,7 +633,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   transform: translate3d(0, 0, 0) scale(1) !important;
 }
 
-/* Automatic Nth-Child Stagger for Cards and Grids */
+
 .sk-grid .sk-card:nth-child(1) { transition-delay: 0.04s; }
 .sk-grid .sk-card:nth-child(2) { transition-delay: 0.09s; }
 .sk-grid .sk-card:nth-child(3) { transition-delay: 0.14s; }
@@ -675,9 +665,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
 .about-stats .stat-card:nth-child(3) { transition-delay: 0.17s; }
 .about-stats .stat-card:nth-child(4) { transition-delay: 0.23s; }
 
-/* ============================================================
-   8. SECTION LAYOUT UTILITIES
-   ============================================================ */
+
 .section {
   padding: 110px 0;
   position: relative;
@@ -741,9 +729,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   margin-right: auto;
 }
 
-/* ============================================================
-   9. HERO SECTION (Stable, Crisp Layout)
-   ============================================================ */
+
 .hero {
   min-height: 100vh;
   display: flex;
@@ -806,14 +792,17 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
 
 .hero-name-line {
   display: block;
-  overflow: hidden;
+  overflow: visible !important;
 }
 
-.hero-name-accent {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.hero-name-accent,
+.hero-name-accent .word,
+.hero-name-accent .char {
+  background: var(--grad) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  display: inline-block !important;
 }
 
 .hero-roles {
@@ -947,7 +936,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   box-shadow: 0 8px 20px var(--accent-glow);
 }
 
-/* Hero Right — Stable Profile (No Endless Floating) */
+
 .hero-right {
   display: flex;
   justify-content: center;
@@ -1010,7 +999,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   object-position: center top;
 }
 
-/* Stable Floating Badges */
+
 .float-badge {
   position: absolute;
   display: flex;
@@ -1051,7 +1040,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
 .float-badge-2 { bottom: 20%; right: -12%; }
 .float-badge-3 { bottom: 4%; left: -8%; }
 
-/* Scroll Indicator */
+
 .scroll-indicator {
   display: flex;
   flex-direction: column;
@@ -1095,9 +1084,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   color: var(--text-3);
 }
 
-/* ============================================================
-   10. ABOUT SECTION
-   ============================================================ */
+
 .about-grid {
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -1215,12 +1202,8 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   display: block;
 }
 
-/* ============================================================
-   11. SKILLS SECTION (Ring Cards + Marquee)
-   ============================================================ */
-/* ============================================================
-   11. WORLD-CLASS CRAFT & EXPERTISE MATRIX REDESIGN
-   ============================================================ */
+
+
 .skill-tabs {
   display: flex;
   align-items: center;
@@ -1261,7 +1244,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   box-shadow: 0 8px 24px rgba(0, 245, 255, 0.35);
 }
 
-/* Skills Matrix Grid Layout */
+
 .skills-matrix-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1342,7 +1325,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   font-family: var(--font-mono);
 }
 
-/* Glowing Progress Bar */
+
 .sk-bar {
   width: 100%;
   height: 6px;
@@ -1378,9 +1361,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
 
 
 
-/* ============================================================
-   12. EXPERIENCE SECTION
-   ============================================================ */
+
 .timeline {
   display: flex;
   flex-direction: column;
@@ -1553,12 +1534,8 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   font-weight: 500;
 }
 
-/* ============================================================
-   13. PROJECTS SECTION
-   ============================================================ */
-/* ============================================================
-   13. WORLD-CLASS PROJECTS SECTION REDESIGN
-   ============================================================ */
+
+
 .projects-filter {
   display: flex;
   justify-content: center;
@@ -1613,7 +1590,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   color: #000000;
 }
 
-/* Projects Grid Bento Layout */
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1639,7 +1616,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 245, 255, 0.15);
 }
 
-/* Glass Browser Banner Header */
+
 .pc-banner {
   position: relative;
   height: 170px;
@@ -1751,7 +1728,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   color: #ffffff;
 }
 
-/* Card Body Details */
+
 .pc-body {
   padding: 22px 20px;
   display: flex;
@@ -1882,7 +1859,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   color: #ffffff;
 }
 
-/* View More Hidden & Visible Card Controls */
+
 .pc-hidden,
 .sk-hidden,
 .tc-hidden {
@@ -1896,9 +1873,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   transform: translate3d(0, 0, 0) !important;
 }
 
-/* ============================================================
-   14. EDUCATION SECTION
-   ============================================================ */
+
 .edu-grid {
   display: flex;
   justify-content: center;
@@ -2006,9 +1981,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   background: var(--accent-2);
 }
 
-/* ============================================================
-   15. ACHIEVEMENTS SECTION
-   ============================================================ */
+
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -2075,9 +2048,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
 
 .ach-meta i { color: var(--accent-2); }
 
-/* ============================================================
-   16. REDESIGNED GITHUB STATS & ACTIVITY (MOBILE-FIRST)
-   ============================================================ */
+
 .github-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2130,7 +2101,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   text-transform: uppercase;
 }
 
-/* GitHub Cards Wrapper */
+
 .github-cards-wrap {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2229,7 +2200,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   border-radius: 8px;
 }
 
-/* Fallback Glass Card Styles when third-party image fails */
+
 .gh-fallback-card {
   width: 100%;
   padding: 14px;
@@ -2303,9 +2274,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   box-shadow: 0 12px 35px rgba(0, 245, 255, 0.45);
 }
 
-/* ============================================================
-   17. SERVICES SECTION
-   ============================================================ */
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -2381,9 +2350,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   background: var(--grad);
 }
 
-/* ============================================================
-   18. TECH STACK SECTION
-   ============================================================ */
+
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -2434,9 +2401,7 @@ a, button, [role="button"], .btn-primary, .btn-outline, .nav-link, .nav-resume-b
   color: var(--text);
 }
 
-/* ============================================================
-   19. CONTACT SECTION (World-Class Redesign)
-   ============================================================ */
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
@@ -2653,9 +2618,7 @@ a.ci-val:hover {
 
 .form-success.on { display: flex; }
 
-/* ============================================================
-   20. FOOTER (World-Class Redesign)
-   ============================================================ */
+
 .footer {
   padding: 70px 0 30px;
   border-top: 1px solid var(--border);
@@ -2843,7 +2806,7 @@ a.ci-val:hover {
   color: var(--text-3);
 }
 
-/* Fixed Floating Back to Top Arrow Button */
+
 .back-to-top {
   position: fixed;
   bottom: 32px;
@@ -2895,7 +2858,7 @@ a.ci-val:hover {
   transform: translateY(-3px);
 }
 
-/* Light Mode Overrides for Back To Top Button */
+
 [data-theme="light"] .back-to-top {
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(37, 99, 235, 0.3);
@@ -2919,30 +2882,14 @@ a.ci-val:hover {
   .footer-grid { grid-template-columns: 1fr; gap: 30px; }
   .contact-form-wrap { padding: 24px 18px; }
 }
-  transition: 0.3s;
-  cursor: none;
-}
 
-.back-to-top:hover {
-  background: var(--grad);
-  color: #000;
-  border-color: transparent;
-  transform: translateY(-3px);
-}
 
-/* ============================================================
-   21. SECTION BACKGROUNDS
-   ============================================================ */
 .about, .experience, .projects, .education, .contact {
   background: linear-gradient(180deg, transparent, rgba(10, 15, 30, 0.4), transparent);
 }
 
-/* ============================================================
-   22. RESPONSIVE
-   ============================================================ */
-/* ============================================================
-   22. MOBILE FIRST & RESPONSIVE DESIGN (iPhone Dock Floating Navbar)
-   ============================================================ */
+
+
 @media (max-width: 991px) {
   .hero-container {
     grid-template-columns: 1fr;
@@ -2959,7 +2906,7 @@ a.ci-val:hover {
     position: relative !important;
   }
 
-  /* Compact Mobile Floating Photo Badges */
+  
   .float-badge {
     display: flex !important;
     align-items: center !important;
@@ -3003,7 +2950,7 @@ a.ci-val:hover {
 }
 
 @media (max-width: 768px) {
-  /* Ultra-Clean Mobile Bottom Glass Navigation Dock */
+  
   #navbar {
     position: fixed;
     bottom: 16px;
@@ -3100,7 +3047,7 @@ a.ci-val:hover {
     filter: drop-shadow(0 0 6px rgba(0, 245, 255, 0.7)) !important;
   }
 
-  /* Theme Toggle Button in Mobile Dock — Pure Icon Only */
+  
   #themeToggleBtn {
     flex-shrink: 0 !important;
     width: auto !important;
@@ -3122,7 +3069,7 @@ a.ci-val:hover {
     color: rgba(255, 255, 255, 0.85) !important;
   }
 
-  /* Light Theme Overrides for Mobile Bottom Dock */
+  
   [data-theme="light"] .nav-pill {
     background: rgba(255, 255, 255, 0.88) !important;
     border-color: rgba(37, 99, 235, 0.2) !important;
@@ -3160,12 +3107,12 @@ a.ci-val:hover {
     color: #2563eb !important;
   }
 
-  /* Hero Section Bottom Clearance for Floating Dock */
+  
   .hero-container {
     padding-bottom: 80px !important;
   }
 
-  /* Mobile Typography & Overflow Prevention */
+  
   .hero-title {
     display: block !important;
     white-space: normal !important;
@@ -3181,7 +3128,7 @@ a.ci-val:hover {
     overflow: visible !important;
   }
 
-  /* Horizontally Scrollable Skill Tabs & Project Filters on Mobile */
+  
   .skill-tabs,
   .projects-filter {
     display: flex !important;
@@ -3210,12 +3157,12 @@ a.ci-val:hover {
     white-space: nowrap !important;
   }
 
-  /* Hide Back To Top Button on Mobile */
+  
   .back-to-top {
     display: none !important;
   }
 
-  /* Mobile Layout & Zero Horizontal Scroll Guarantee */
+  
   html, body {
     width: 100% !important;
     max-width: 100vw !important;
@@ -3241,7 +3188,7 @@ a.ci-val:hover {
   .hero-cta { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
   .btn-primary, .btn-outline { justify-content: center; width: 100%; box-sizing: border-box !important; }
 
-  /* Experience Cards — Mobile Width */
+  
   .timeline { padding-left: 0 !important; width: 100% !important; }
   .timeline-line { display: none !important; }
   .timeline-item {
@@ -3266,28 +3213,28 @@ a.ci-val:hover {
     word-break: break-word !important;
   }
 
-  /* About & Stats Expansion */
+  
   .about-grid { grid-template-columns: 1fr !important; gap: 24px !important; width: 100% !important; }
   .about-image-col { max-width: 280px; margin: 0 auto; }
   .about-stats { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; width: 100% !important; }
   .stat-card { padding: 14px 10px !important; width: 100% !important; box-sizing: border-box !important; }
   .stat-number { font-size: 22px; }
 
-  /* Projects Grid Mobile Width */
+  
   .projects-grid { grid-template-columns: 1fr !important; gap: 20px !important; width: 100% !important; }
   .project-card { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
   .pc-browser-bar { flex-wrap: wrap !important; gap: 8px !important; }
   .pc-url-bar { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
   .pc-body { padding: 18px 14px !important; }
 
-  /* Skills & Tech Grid Mobile */
+  
   .skills-matrix-grid,
   .sk-grid { grid-template-columns: 1fr !important; gap: 12px !important; width: 100% !important; }
   .sk-card { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
   .tech-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; width: 100% !important; }
   .tech-item { padding: 12px 8px !important; }
 
-  /* Other Section Cards */
+  
   .github-grid { grid-template-columns: 1fr !important; gap: 14px !important; width: 100% !important; }
   .achievements-grid { grid-template-columns: 1fr !important; gap: 14px !important; width: 100% !important; }
   .services-grid { grid-template-columns: 1fr !important; gap: 14px !important; width: 100% !important; }
@@ -3295,7 +3242,7 @@ a.ci-val:hover {
   .tc-header { flex-direction: column; gap: 6px; }
   .contact-form-wrap { padding: 18px 14px !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
   .footer-top { flex-direction: column; gap: 24px; }
-  .footer-bottom { padding-bottom: 84px !important; } /* Clearance for floating bottom iOS dock */
+  .footer-bottom { padding-bottom: 84px !important; } 
 }
 
 .sr-only {
@@ -3310,9 +3257,7 @@ a.ci-val:hover {
   border: 0;
 }
 
-/* ============================================================
-   23. VIEW MORE / EXPANDABLE BUTTON SYSTEM
-   ============================================================ */
+
 .view-more-wrap {
   display: flex;
   justify-content: center;
@@ -3360,16 +3305,14 @@ a.ci-val:hover {
   display: none !important;
 }
 
-/* Collapsible Hidden State Rules */
+
 .sk-card.sk-hidden,
 .project-card.pc-hidden,
 .timeline-item.tc-hidden {
   display: none !important;
 }
 
-/* ============================================================
-   24. NAV THEME TOGGLE BUTTON STYLES
-   ============================================================ */
+
 .nav-theme-btn {
   width: 38px;
   height: 38px;
@@ -3404,9 +3347,7 @@ a.ci-val:hover {
   opacity: 0.2;
 }
 
-/* ============================================================
-   GLOBAL SMOOTH THEME MORPH TRANSITION
-   ============================================================ */
+
 .theme-transitioning,
 .theme-transitioning *,
 .theme-transitioning *::before,
@@ -3419,9 +3360,7 @@ a.ci-val:hover {
               fill 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* ============================================================
-   25. LIGHT THEME ENGINE ([data-theme="light"])
-   ============================================================ */
+
 [data-theme="light"] {
   --bg: #f3f5fa;
   --bg-card: rgba(255, 255, 255, 0.88);
@@ -3462,7 +3401,7 @@ a.ci-val:hover {
   color: #0f172a !important;
 }
 
-/* Light Mode Desktop Navigation */
+
 [data-theme="light"] .nav-pill,
 [data-theme="light"] .navbar.scrolled .nav-pill {
   background: rgba(255, 255, 255, 0.78) !important;
@@ -3531,7 +3470,7 @@ a.ci-val:hover {
   box-shadow: 0 0 15px rgba(37, 99, 235, 0.3) !important;
 }
 
-/* Light Mode Section Headers */
+
 [data-theme="light"] .section-tag {
   color: #2563eb !important;
   background: rgba(37, 99, 235, 0.08) !important;
@@ -3548,7 +3487,7 @@ a.ci-val:hover {
   -webkit-text-fill-color: transparent !important;
 }
 
-/* Light Mode Floating Badges & Cards */
+
 [data-theme="light"] .float-badge,
 [data-theme="light"] .about-tag-card {
   background: rgba(255, 255, 255, 0.94) !important;
@@ -3562,7 +3501,7 @@ a.ci-val:hover {
   color: #2563eb !important;
 }
 
-/* Light Mode Status & Availability Badges */
+
 [data-theme="light"] .contact-avail-badge,
 [data-theme="light"] .hero-status-pill {
   background: rgba(255, 255, 255, 0.96) !important;
@@ -3639,7 +3578,7 @@ a.ci-val:hover {
   box-shadow: 0 16px 36px rgba(37, 99, 235, 0.12) !important;
 }
 
-/* Light Mode Projects Filter Buttons & Badges */
+
 [data-theme="light"] .filter-btn {
   background: #ffffff !important;
   border: 1px solid rgba(203, 213, 225, 0.8) !important;
@@ -3665,7 +3604,7 @@ a.ci-val:hover {
   color: #ffffff !important;
 }
 
-/* Light Mode Project Card Banners & Browser Bar */
+
 [data-theme="light"] .pc-banner {
   border-bottom: 1px solid rgba(203, 213, 225, 0.6) !important;
 }
@@ -3729,15 +3668,19 @@ a.ci-val:hover {
   box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08) !important;
 }
 
-/* Light Mode Typography */
-[data-theme="light"] .hero-title,
-[data-theme="light"] .sk-title,
-[data-theme="light"] .pc-title,
-[data-theme="light"] .tc-company,
-[data-theme="light"] .svc-title,
-[data-theme="light"] .ach-title,
-[data-theme="light"] .gh-card-title {
+
+[data-theme="light"] .hero-title {
   color: #0f172a !important;
+}
+
+[data-theme="light"] .hero-name-accent,
+[data-theme="light"] .hero-name-accent .word,
+[data-theme="light"] .hero-name-accent .char {
+  background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: #2563eb !important;
 }
 
 [data-theme="light"] .hero-subtitle,
@@ -3750,7 +3693,7 @@ a.ci-val:hover {
   color: #475569 !important;
 }
 
-/* Light Mode Craft & Expertise (Skills) */
+
 [data-theme="light"] .skill-tab {
   background: rgba(255, 255, 255, 0.9) !important;
   color: #475569 !important;
@@ -3781,7 +3724,7 @@ a.ci-val:hover {
   background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
 }
 
-/* Light Mode Projects */
+
 [data-theme="light"] .filter-btn {
   background: rgba(255, 255, 255, 0.9) !important;
   color: #475569 !important;
@@ -3830,7 +3773,7 @@ a.ci-val:hover {
   color: #ffffff !important;
 }
 
-/* Light Mode Experience Timeline */
+
 [data-theme="light"] .tc-company { color: #2563eb !important; }
 [data-theme="light"] .tc-role { color: #0f172a !important; }
 [data-theme="light"] .tc-period {
@@ -3847,7 +3790,7 @@ a.ci-val:hover {
   border: 1px solid rgba(37, 99, 235, 0.2) !important;
 }
 
-/* Light Mode GitHub Stats */
+
 [data-theme="light"] .gs-icon { color: #2563eb !important; }
 [data-theme="light"] .gs-number {
   background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
@@ -3867,7 +3810,7 @@ a.ci-val:hover {
   border-color: transparent !important;
 }
 
-/* Light Mode View More Buttons */
+
 [data-theme="light"] .view-more-btn {
   background: rgba(255, 255, 255, 0.9) !important;
   border-color: rgba(37, 99, 235, 0.3) !important;
@@ -3881,7 +3824,7 @@ a.ci-val:hover {
   box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35) !important;
 }
 
-/* Light Mode Form & Footer */
+
 [data-theme="light"] .form-group input,
 [data-theme="light"] .form-group textarea {
   background: #ffffff !important;
@@ -3935,7 +3878,7 @@ a.ci-val:hover {
   color: #334155 !important;
 }
 
-/* Light mode mobile dock */
+
 @media (max-width: 768px) {
   [data-theme="light"] .nav-pill {
     background: rgba(255, 255, 255, 0.75) !important;
@@ -3960,3 +3903,4 @@ a.ci-val:hover {
     color: #ffffff !important;
   }
 }
+
